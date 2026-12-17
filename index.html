@@ -556,6 +556,40 @@ svg.bloom-rose{
 .c-total{display:flex;justify-content:space-between;font-weight:800;font-size:17px;color:#5a122e;margin-bottom:12px}
 .modal-f .btn{width:100%}
 
+
+/* In-cart Checkout Form & Confirmation */
+.co-step{display:none}
+.co-step.active{display:block}
+.co-field{margin-bottom:10px}
+.co-field label{display:block;font-size:13.5px;font-weight:700;color:#5a122e;margin-bottom:4px}
+.co-field input,.co-field select,.co-field textarea{
+  width:100%;border:1px solid #f2bfd1;border-radius:12px;
+  padding:9px 12px;font-size:14px;color:var(--ink);background:#fff;
+  transition:border-color .15s,box-shadow .15s;
+}
+.co-field input:focus,.co-field select:focus,.co-field textarea:focus{
+  outline:none;border-color:var(--rose);box-shadow:0 0 0 3px rgba(224,60,117,.12);
+}
+.co-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.co-err{display:none;background:#fff0f3;color:#b81d4d;border:1px solid #f5b6c7;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:700;margin-bottom:10px}
+.co-err.show{display:block}
+.co-actions{display:flex;gap:8px;margin-top:6px}
+.co-actions .btn{flex:1;padding:10px 14px;font-size:14.5px}
+.co-actions .btn.back{flex:.55}
+.co-done{text-align:center;padding:8px 0}
+.co-done .co-check{
+  width:56px;height:56px;border-radius:50%;margin:0 auto 10px;
+  background:#e8f7ef;color:#217a4d;display:grid;place-items:center;font-size:28px;font-weight:900;
+}
+.co-done h4{margin:0 0 4px;font-size:20px;color:var(--deep);font-weight:900}
+.co-done p{margin:0 0 12px;color:var(--muted);font-size:14px}
+.co-summary{
+  text-align:right;background:#fff6f9;border:1px dashed #f0b6cb;border-radius:14px;
+  padding:12px 14px;font-size:13.5px;line-height:1.8;color:#5a122e;margin-bottom:14px;white-space:pre-line;
+}
+.co-done .btn{width:100%;margin-bottom:8px}
+@media (max-width:480px){.co-row{grid-template-columns:1fr}}
+
 /* Toast */
 .toast{
   position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);
@@ -1035,17 +1069,73 @@ svg.bloom-rose{
   </div>
 </footer>
 
-<!-- Cart Drawer -->
+<!-- Cart & Checkout Drawer -->
 <div class="modal-bg" id="cart-modal" aria-hidden="true">
   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="cart-title">
     <div class="modal-h">
       <h3 id="cart-title">سلة المشتريات</h3>
       <button type="button" class="modal-close" data-close="cart-modal" aria-label="إغلاق">×</button>
     </div>
-    <div class="modal-body" id="cart-items"></div>
-    <div class="modal-f">
+    <div class="modal-body">
+      <!-- Step 1: Cart Items -->
+      <div class="co-step active" id="co-step-1">
+        <div id="cart-items"></div>
+      </div>
+
+      <!-- Step 2: Checkout Form -->
+      <form class="co-step" id="co-step-2" novalidate>
+        <div class="co-err" id="co-err">من فضلك اكتب الاسم ورقم الموبايل والعنوان لإتمام الطلب.</div>
+        <div class="co-field">
+          <label for="co-name">الاسم الكامل *</label>
+          <input id="co-name" type="text" placeholder="مثال: أحمد محمد" required>
+        </div>
+        <div class="co-row">
+          <div class="co-field">
+            <label for="co-phone">رقم الموبايل *</label>
+            <input id="co-phone" type="tel" dir="ltr" placeholder="010xxxxxxxx" required>
+          </div>
+          <div class="co-field">
+            <label for="co-date">يوم التسليم المفضل</label>
+            <input id="co-date" type="date">
+          </div>
+        </div>
+        <div class="co-field">
+          <label for="co-addr">العنوان / المنطقة *</label>
+          <input id="co-addr" type="text" placeholder="المنطقة، الشارع، رقم العمارة" required>
+        </div>
+        <div class="co-field">
+          <label for="co-pay">طريقة الدفع المفضلة</label>
+          <select id="co-pay">
+            <option value="الدفع عند الاستلام">الدفع عند الاستلام</option>
+            <option value="إنستا باي (InstaPay)">إنستا باي (InstaPay)</option>
+            <option value="فودافون كاش">فودافون كاش</option>
+          </select>
+        </div>
+        <div class="co-field">
+          <label for="co-notes">ملاحظات أو ألوان مفضلة (اختياري)</label>
+          <textarea id="co-notes" rows="2" placeholder="أي تفاصيل إضافية للطلب أو المناسبة..."></textarea>
+        </div>
+        <div class="co-actions">
+          <button type="button" class="btn outline back" id="co-back">رجوع</button>
+          <button type="submit" class="btn">تأكيد الطلب</button>
+        </div>
+      </form>
+
+      <!-- Step 3: Confirmation -->
+      <div class="co-step" id="co-step-3">
+        <div class="co-done">
+          <div class="co-check" aria-hidden="true">✓</div>
+          <h4>تم تجهيز طلبك!</h4>
+          <p>رقم الطلب: <b id="co-order-id"></b> — اضغط لإرساله مباشرة على واتساب أو انسخ التفاصيل.</p>
+          <div class="co-summary" id="co-summary"></div>
+          <a class="btn" id="co-wa-send" href="https://wa.me/201020614405" rel="noopener">إرسال الطلب على واتساب</a>
+          <button type="button" class="btn outline" id="co-copy">نسخ تفاصيل الطلب</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-f" id="cart-footer">
       <div class="c-total"><span>السعر</span><span id="cart-total">قريباً</span></div>
-      <a class="btn" id="wa-order" href="https://wa.me/201020614405" rel="noopener">إرسال الطلب عبر واتساب</a>
+      <button type="button" class="btn" id="go-checkout">إتمام الطلب من داخل الموقع</button>
     </div>
   </div>
 </div>
@@ -1085,7 +1175,10 @@ svg.bloom-rose{
   var noneEl = document.getElementById('none');
   var cartItemsEl = document.getElementById('cart-items');
   var cartTotalEl = document.getElementById('cart-total');
-  var waOrderEl = document.getElementById('wa-order');
+  var cartFooterEl = document.getElementById('cart-footer');
+  var cartTitleEl = document.getElementById('cart-title');
+  var goCheckoutBtn = document.getElementById('go-checkout');
+  var lastOrderText = '';
   var toastEl = document.getElementById('toast');
   var toastTimer = null;
 
@@ -1162,10 +1255,7 @@ svg.bloom-rose{
     }
     countEl.textContent = toAr(totalQty);
     cartTotalEl.textContent = 'قريباً';
-    var msg = lines.length
-      ? 'السلام عليكم، عايز أستفسر وأطلب من وردة غرام:\n' + lines.join('\n')
-      : 'السلام عليكم، عايز أستفسر عن منتجات وردة غرام';
-    waOrderEl.href = 'https://wa.me/201020614405?text=' + encodeURIComponent(msg);
+    if(goCheckoutBtn){ goCheckoutBtn.disabled = !keys.length; goCheckoutBtn.style.opacity = keys.length ? '1' : '.55'; }
   }
 
   function addCardToCart(card, note){
@@ -1227,7 +1317,73 @@ svg.bloom-rose{
     });
   });
 
-  document.getElementById('cart-btn').addEventListener('click', function(){ openModal('cart-modal'); });
+  function showCoStep(n){
+    [1,2,3].forEach(function(k){
+      var el = document.getElementById('co-step-' + k);
+      if(el) el.classList.toggle('active', k === n);
+    });
+    if(cartFooterEl) cartFooterEl.style.display = n === 1 ? '' : 'none';
+    if(cartTitleEl) cartTitleEl.textContent = n === 1 ? 'سلة المشتريات' : (n === 2 ? 'بيانات إتمام الطلب' : 'تأكيد الطلب');
+  }
+  document.getElementById('cart-btn').addEventListener('click', function(){ showCoStep(1); openModal('cart-modal'); });
+  goCheckoutBtn.addEventListener('click', function(){
+    if(!Object.keys(cart).length){ showToast('أضف منتج للسلة الأول'); return; }
+    document.getElementById('co-err').classList.remove('show');
+    showCoStep(2);
+  });
+  document.getElementById('co-back').addEventListener('click', function(){ showCoStep(1); });
+
+  document.getElementById('co-step-2').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('co-name').value.trim();
+    var phone = document.getElementById('co-phone').value.trim();
+    var addr = document.getElementById('co-addr').value.trim();
+    var date = document.getElementById('co-date').value;
+    var pay = document.getElementById('co-pay').value;
+    var notes = document.getElementById('co-notes').value.trim();
+    var err = document.getElementById('co-err');
+    if(!name || !phone || !addr){ err.classList.add('show'); return; }
+    err.classList.remove('show');
+
+    var orderId = 'WG-' + Math.floor(1000 + Math.random() * 9000);
+    var itemsList = Object.keys(cart).map(function(id){
+      var it = cart[id];
+      return '- ' + it.name + ' × ' + it.qty + (it.note ? (' (رسالة إهداء: ' + it.note + ')') : '');
+    }).join('\n');
+
+    lastOrderText =
+      'طلب جديد من موقع وردة غرام\n' +
+      'رقم الطلب: ' + orderId + '\n' +
+      'الاسم: ' + name + '\n' +
+      'الموبايل: ' + phone + '\n' +
+      'العنوان: ' + addr + '\n' +
+      (date ? ('يوم التسليم: ' + date + '\n') : '') +
+      'طريقة الدفع: ' + pay + '\n' +
+      (notes ? ('ملاحظات: ' + notes + '\n') : '') +
+      'المنتجات:\n' + itemsList + '\n' +
+      'السعر: قريباً';
+
+    document.getElementById('co-order-id').textContent = orderId;
+    document.getElementById('co-summary').textContent = lastOrderText;
+    document.getElementById('co-wa-send').href = 'https://wa.me/201020614405?text=' + encodeURIComponent(lastOrderText);
+    try { localStorage.setItem('wg_last_order', orderId); } catch(_){}
+    cart = {};
+    renderCart();
+    showCoStep(3);
+  });
+
+  document.getElementById('co-copy').addEventListener('click', function(){
+    if(!lastOrderText) return;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(lastOrderText).then(function(){ showToast('تم نسخ تفاصيل الطلب ✓'); }).catch(fallbackCopy);
+    } else { fallbackCopy(); }
+    function fallbackCopy(){
+      var ta = document.createElement('textarea');
+      ta.value = lastOrderText; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('تم نسخ تفاصيل الطلب ✓'); } catch(_){}
+      document.body.removeChild(ta);
+    }
+  });
   qEl.addEventListener('input', renderProducts);
 
   // Replay blooming rose + name reveal on click
