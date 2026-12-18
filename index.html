@@ -300,7 +300,30 @@
     .hero h2 em { font-style: normal; color: var(--crimson); }
     .hero p { font-size: 1.08rem; color: var(--ink-soft); max-width: 550px; margin-bottom: 24px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
-    .hero-tags { display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.88rem; color: var(--ink-soft); font-weight: 700; }
+     .hero-tags {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 11px;
+      margin-top: 8px; font-size: 0.9rem; color: #fff8ed; font-weight: 800;
+    }
+    .hero-tags span {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 11px 16px; border-radius: 999px;
+      color: #fff8ed !important;
+      background: linear-gradient(135deg, rgba(75, 9, 32, .96), rgba(119, 24, 55, .94));
+      border: 1px solid rgba(222, 181, 111, .88);
+      box-shadow: 0 7px 20px rgba(48, 5, 23, .20), inset 0 1px 0 rgba(255,255,255,.14);
+      text-shadow: 0 1px 3px rgba(20,0,8,.85);
+      animation: heroTagFloat 3.8s ease-in-out infinite;
+      transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+    }
+    .hero-tags span:nth-child(2) { animation-delay: .35s; }
+    .hero-tags span:nth-child(3) { animation-delay: .7s; }
+    .hero-tags span:hover {
+      transform: translateY(-5px) scale(1.035);
+      background: linear-gradient(135deg, #8a2449, #541027);
+      box-shadow: 0 12px 26px rgba(48, 5, 23, .28), 0 0 14px rgba(222,181,111,.28);
+    }
+    @keyframes heroTagFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    @media (prefers-reduced-motion: reduce) { .hero-tags span { animation: none; transition: none; } }
 
     .hero-frame-wrap { position: relative; max-width: 440px; margin: 0 auto; perspective: 1200px; }
     .hero-arch {
@@ -1378,20 +1401,23 @@
       font-weight: 400;
       line-height: 1.1;
       letter-spacing: 1px;
-      background: linear-gradient(135deg, #590f2d 0%, #8f1643 42%, #b88432 76%, #590f2d 100%);
+      background: linear-gradient(135deg, #fff3d5 0%, #f4d28b 38%, #fff8e8 62%, #d9a64f 100%);
       -webkit-background-clip: text;
       background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 3px 10px rgba(89, 15, 45, 0.16));
+      color: #fff0cf;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 2px rgba(35, 0, 12, 0.98)) drop-shadow(0 0 8px rgba(255, 214, 145, 0.85));
+      text-shadow: 0 2px 10px rgba(30, 0, 10, 0.9);
     }
     .intro-brand-sign .ibs-sub {
       font-family: system-ui, -apple-system, sans-serif;
       font-size: 0.68rem;
       font-weight: 600;
-      letter-spacing: 4.5px;
+      letter-spacing: 3.2px;
       text-transform: uppercase;
-      color: #8c5c6a;
-      margin-top: 2px;
+      color: #ffe7bd;
+      text-shadow: 0 1px 3px rgba(35, 0, 12, 0.95), 0 0 10px rgba(255, 198, 125, 0.75);
+      margin-top: 5px;
     }
 
   </style>
@@ -2374,7 +2400,7 @@
             if (introRaf) cancelAnimationFrame(introRaf);
             window.removeEventListener("resize", resizeIntro);
           }, 1000);
-        }, 3400));
+        }, 5000));
       }
 
       
